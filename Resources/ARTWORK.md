@@ -25,3 +25,31 @@ Use case: logo-brand. An iPhone app icon glyph for a scenic car trip app. Flat s
 ## [gt.png](Artwork/gt.png)
 ImageGen
 Photoreal high-end automotive studio photography asset, landscape 3:2, a single striking electric yellow modern exotic supercar, front three quarter facing left, low wide stance, sculpted air intakes, angular white LED headlights on, glossy black roof, black forged wheels. Entire car fully visible horizontally centered fills 89 percent of width, center at 50 percent height. Pure black seamless studio background and black floor fading to black with a restrained reflection immediately below tires. Crisp dramatic overhead rim lighting. No branding, no logos, no text, no graphics or UI, no people. All four outer edges pure black.
+
+## 插画系列
+
+六张透明底插画由内置 ImageGen 生成。工程内素材保留透明通道，缩放后裁去多余边距。组件使用原色图，系统玻璃和着色外观使用保留明暗层次的透明蒙版。
+
+### [pulse.png](Artwork/pulse.png)
+
+Use case: stylized-concept. Asset for a glanceable iPhone and CarPlay widget. Genuine fully transparent background, isolated single small composition, all edges and all parts of object fully within canvas with generous transparent margin, square image. The entire composition must work as a clearly legible silhouette at 100 pixels wide, broad simple shapes and strong midtone to highlight contrast in monochrome. No image background or container, no solid backdrop, no ground plane, no scenery outside silhouette, no watermark, no lettering or logos. Futuristic titanium silver concept coupe, dynamic low front three-quarter view facing right, sculpted precision bodywork, turquoise illuminated LED front lamps and a narrow turquoise underglow within silhouette, cool brushed aluminum and polished graphite, dark angular canopy, crisp clean 3D automotive product rendering. Road trip technology collection.
+
+### [orbit.png](Artwork/orbit.png)
+
+Use case: stylized-concept. Asset for a glanceable iPhone and CarPlay widget. Genuine fully transparent background, isolated single small composition, all edges and all parts of object fully within canvas with generous transparent margin, square image. The entire composition must work as a clearly legible silhouette at 100 pixels wide, broad simple shapes and strong midtone to highlight contrast in monochrome. No image background or container, no solid backdrop, no ground plane, no scenery outside silhouette, no watermark, no lettering or logos. A single compact futuristic motorcycle tilted into a curve, side three-quarter view, very readable round wheels, white ceramic fairing, vivid ultraviolet and electric periwinkle accents, cobalt cyan reflections, premium 3D industrial design render. No riders or people. Road trip technology collection.
+
+### [berry.png](Artwork/berry.png)
+
+Use case: stylized-concept. Asset for a glanceable iPhone and CarPlay widget. Genuine fully transparent background, isolated single small composition, all edges and all parts of object fully within canvas with generous transparent margin, square image. The entire composition must work as a clearly legible silhouette at 100 pixels wide, broad simple shapes and strong midtone to highlight contrast in monochrome. No image background or container, no solid backdrop, no ground plane, no scenery outside silhouette, no watermark, no lettering or logos. An adorable strawberry pink micro hatchback, seen front three-quarter view, with rounded headlamps, softly glossy ceramic-like toy styling, pale blush body and warm cream accents, a little cream bow on the roof luggage, charming miniature collectible figurine aesthetic, contemporary Korean stationery feel, delightfully simple shapes.
+
+### [cloud.png](Artwork/cloud.png)
+
+Use case: stylized-concept. Asset for a glanceable iPhone and CarPlay widget. Genuine fully transparent background, isolated single small composition, all edges and all parts of object fully within canvas with generous transparent margin, square image. The entire composition must work as a clearly legible silhouette at 100 pixels wide, broad simple shapes and strong midtone to highlight contrast in monochrome. No image background or container, no solid backdrop, no ground plane, no scenery outside silhouette, no watermark, no lettering or logos. A whimsical cream and pastel lilac vintage camper van, side three-quarter view, carrying a single stack of pale peach and pink suitcases. Cute kawaii 3D clay design, curved windows and chunky marshmallow-like tires, a small rose heart emblem on the body, bright warm airbrush shading. A compact self-contained silhouette.
+
+### [desert.png](Artwork/desert.png)
+
+Use case: stylized-concept. Asset for a glanceable iPhone and CarPlay widget. Genuine fully transparent background, isolated single small composition, all edges and all parts of object fully within canvas with generous transparent margin, square image. The entire composition must work as a clearly legible silhouette at 100 pixels wide, broad simple shapes and strong midtone to highlight contrast in monochrome. No image background or container, no solid backdrop, no ground plane, no scenery outside silhouette, no watermark, no lettering or logos. An unbranded vintage terracotta off-road 4x4 with chunky tires and a small roof rack, front three-quarter view, parchment cream windows and teal shadows, bold analog retro screen-printed illustration with a tactile ink grain constrained to the vehicle shape. A classic dusty road-trip field guide look. No scene.
+
+### [diner.png](Artwork/diner.png)
+
+Use case: stylized-concept. Asset for a glanceable iPhone and CarPlay widget. Genuine fully transparent background, isolated single small composition, all edges and all parts of object fully within canvas with generous transparent margin, square image. The entire composition must work as a clearly legible silhouette at 100 pixels wide, broad simple shapes and strong midtone to highlight contrast in monochrome. No image background or container, no solid backdrop, no ground plane, no scenery outside silhouette, no watermark, no lettering or logos. A classic mint and cream 1950s convertible coupe, side three-quarter view, very bold silhouette, powder mint body, warm cream whitewall tires, chrome trim, a warm coral seat and tiny rear fin. Mid-century advertising gouache rendering with restrained print grain inside the vehicle only, a touch of Americana road trip nostalgia.

@@ -32,57 +32,7 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(spacing: 9) {
-                Image(systemName:"steeringwheel").font(.system(size:29,weight:.medium)).foregroundStyle(Color.ember).frame(width: 38, height: 38)
-                    .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
-                Text("路映").font(.system(size: 25, weight: .black))
-                Text("RoadMuse").font(.system(size: 17, weight: .heavy, design: .rounded).italic())
-                    .foregroundStyle(Color.ember).padding(.leading, -3)
-                Spacer()
-                roundSymbol("questionmark", "使用指南") { panel = .help(tab == .sound ? moment : nil) }
-            }
-            .padding(.horizontal, 20).padding(.vertical, 10)
-
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    switch tab {
-                    case .browse:
-                        CollectionView(group: $group) { panel = .edit($0) }
-                    case .garage:
-                        GarageView(edit: { panel = .edit($0) }, guide: { panel = .help(nil) }) {
-                            group = .all
-                            tab = .browse
-                        }
-                    case .sound:
-                        SoundsView(moment: $moment) { panel = .help(moment) }
-                    }
-                }
-                .frame(maxWidth: 560).padding(.horizontal, 20).padding(.top, 7).padding(.bottom, 28)
-                .frame(maxWidth: .infinity)
-            }
-            .id(tab.rawValue + today.short)
-            .scrollIndicators(.hidden)
-
-            HStack(spacing: 0) {
-                ForEach(SectionTab.allCases) { item in
-                    Button {
-                        if tab == .sound { studio.stop() }
-                        tab = item
-                    } label: {
-                        VStack(spacing: 5) {
-                            Image(systemName: item.symbol).font(.system(size: 20, weight: .semibold)).frame(height: 23)
-                            Text(item.rawValue).font(.system(size: 12, weight: .semibold))
-                        }
-                        .foregroundStyle(tab == item ? Color.ember : Color.mist)
-                        .frame(maxWidth: .infinity).padding(.vertical, 11).contentShape(Rectangle())
-                    }
-                    .accessibilityAddTraits(tab == item ? .isSelected : [])
-                }
-            }
-            .background(Color(rgb: 0x171B20).ignoresSafeArea(edges: .bottom))
-            .overlay(alignment: .top) { Divider() }
-        }
+        navigation
         .background(Color.night.ignoresSafeArea())
         .foregroundStyle(.white)
         .buttonStyle(.plain)
@@ -101,13 +51,17 @@ struct RootView: View {
             .presentationDragIndicator(.visible)
             #endif
             .buttonStyle(.plain)
-            .foregroundStyle(.white).background(Color.night.ignoresSafeArea())
+            .foregroundStyle(.white)
+            .presentationBackground(Color.night)
             .environmentObject(studio)
         }
         .alert("路映", isPresented: Binding(get: { studio.problem != nil },
                                          set: { if !$0 { studio.problem = nil } })) {
             Button("知道了") { studio.problem = nil }
         } message: { Text(studio.problem ?? "") }
+        .onChange(of: tab) { oldTab, _ in
+            if oldTab == .sound { studio.stop() }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { studio.stop() }
             if phase == .active { today = Day(.now) }
@@ -119,13 +73,94 @@ struct RootView: View {
         .preferredColorScheme(.dark)
         .environment(\.locale, Locale(identifier: "zh_CN"))
     }
+
+    @ViewBuilder private var navigation: some View {
+        #if os(iOS)
+        if #available(iOS 26, *) {
+            TabView(selection: $tab) {
+                ForEach(SectionTab.allCases) { item in
+                    screen(item)
+                        .tabItem { Label(item.rawValue, systemImage: item.symbol) }
+                        .tag(item)
+                }
+            }
+        } else {
+            legacyNavigation
+        }
+        #else
+        legacyNavigation
+        #endif
+    }
+
+    private var legacyNavigation: some View {
+        VStack(spacing: 0) {
+            screen(tab)
+            HStack(spacing: 0) {
+                ForEach(SectionTab.allCases) { item in
+                    Button {
+                        tab = item
+                    } label: {
+                        VStack(spacing: 5) {
+                            Image(systemName: item.symbol).font(.system(size: 20, weight: .semibold)).frame(height: 23)
+                            Text(item.rawValue).font(.system(size: 12, weight: .semibold))
+                        }
+                        .foregroundStyle(tab == item ? Color.ember : Color.mist)
+                        .frame(maxWidth: .infinity).padding(.vertical, 11).contentShape(Rectangle())
+                    }
+                    .accessibilityAddTraits(tab == item ? .isSelected : [])
+                }
+            }
+            .background(.regularMaterial)
+            .overlay(alignment: .top) { Divider() }
+        }
+    }
+
+    private func screen(_ item: SectionTab) -> some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 9) {
+                Image(systemName:"steeringwheel").font(.system(size:29,weight:.medium)).foregroundStyle(Color.ember).frame(width: 38, height: 38)
+                    .clipShape(RoundedRectangle(cornerRadius: 11, style: .continuous))
+                Text("路映").font(.system(size: 25, weight: .black))
+                Text("RoadMuse").font(.system(size: 17, weight: .heavy, design: .rounded).italic())
+                    .foregroundStyle(Color.ember).padding(.leading, -3)
+                Spacer()
+                roundSymbol("questionmark", "使用指南") { panel = .help(item == .sound ? moment : nil) }
+            }
+            .padding(.horizontal, 20).padding(.vertical, 10)
+
+
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    switch item {
+                    case .browse:
+                        CollectionView(group: $group) { panel = .edit($0) }
+                    case .garage:
+                        GarageView(edit: { panel = .edit($0) }, guide: { panel = .help(nil) }) {
+                            group = .all
+                            tab = .browse
+                        }
+                    case .sound:
+                        SoundsView(moment: $moment) { panel = .help(moment) }
+                    }
+                }
+                .frame(maxWidth: 560).padding(.horizontal, 20).padding(.top, 7).padding(.bottom, 28)
+                .frame(maxWidth: .infinity)
+            }
+            .id(today.short)
+            .scrollIndicators(.hidden)
+        }
+        .background {
+            LinearGradient(colors: [Color(rgb: 0x151C2A), Color.night, Color.night],
+                           startPoint: .topLeading, endPoint: .bottomTrailing).ignoresSafeArea()
+        }
+    }
 }
 
 func roundSymbol(_ symbol: String, _ label: String, action: @escaping () -> Void) -> some View {
     Button(action: action) {
         Image(systemName: symbol).font(.system(size: 16, weight: .bold))
-            .frame(width: 36, height: 36).background(Color.surface, in: Circle())
-            .frame(width: 44, height: 44).contentShape(Rectangle())
+            .frame(width: 42, height: 42).contentShape(Circle())
+            .roadGlass(in: Circle(), interactive: true)
     }
     .accessibilityLabel(label)
 }
@@ -135,13 +170,25 @@ struct SolidButton: View {
     var symbol: String = "plus"
     var action: () -> Void
     var body: some View {
-        Button(action: action) {
-            Label(title, systemImage: symbol)
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(Color.night).frame(maxWidth: .infinity).frame(minHeight: 52)
-                .background(Color.ember, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
-                .contentShape(Rectangle())
+        if #available(iOS 26, macOS 26, *) {
+            Button(action: action) {
+                label.foregroundStyle(Color.night)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(Color.ember)
+        } else {
+            Button(action: action) {
+                label.foregroundStyle(Color.night)
+                    .background(Color.ember, in: RoundedRectangle(cornerRadius: 17, style: .continuous))
+                    .contentShape(Rectangle())
+            }
         }
+    }
+
+    private var label: some View {
+        Label(title, systemImage: symbol)
+            .font(.system(size: 16, weight: .bold))
+            .frame(maxWidth: .infinity).frame(minHeight: 45)
     }
 }
 

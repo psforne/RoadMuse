@@ -77,12 +77,12 @@ struct CardProvider: AppIntentTimelineProvider {
         if current.error {
             return Timeline(entries: [current], policy: .after(current.date.addingTimeInterval(900)))
         }
-        if current.design.style == .gt {
+        if current.design.purpose == .clock {
             let base = calendar.dateInterval(of: .minute, for: current.date)?.start ?? current.date
             let next = (1...60).map { CardEntry(date: base.addingTimeInterval(Double($0)*60), design: current.design, photo: nil) }
             return Timeline(entries: [current] + next, policy: .atEnd)
         }
-        guard current.design.style.usesDate else {
+        guard current.design.purpose.usesDate else {
             return Timeline(entries: [current], policy: .never)
         }
         let start = calendar.startOfDay(for: current.date)
@@ -96,7 +96,15 @@ struct CardProvider: AppIntentTimelineProvider {
 
 struct WidgetFace: View {
     @Environment(\.showsWidgetContainerBackground) private var hasBackground
+    @Environment(\.widgetRenderingMode) private var renderingMode
     var entry: CardEntry
+
+    private var appearance: CardAppearance {
+        switch renderingMode {
+        case .accented, .vibrant: return .systemMonochrome
+        default: return hasBackground ? .color : .carPlay
+        }
+    }
 
     var body: some View {
         Group {
@@ -107,7 +115,7 @@ struct WidgetFace: View {
                 }.foregroundStyle(.white).padding()
             } else {
                 CardFace(design: entry.design, photo: entry.photo, date: entry.date,
-                         drawBackground: false, transparent: !hasBackground, live: false)
+                         drawBackground: false, appearance: appearance, live: false)
             }
         }
         .containerBackground(for: .widget) { entry.error ? Color.night : entry.design.background }
@@ -126,5 +134,6 @@ struct RoadMuseWidget: Widget {
         .description("显示当前作品，或为这个小组件固定一张卡片。")
         .supportedFamilies([.systemSmall])
         .contentMarginsDisabled()
+        .containerBackgroundRemovable()
     }
 }

@@ -2,6 +2,7 @@ import SwiftUI
 
 extension Design {
     var background: Color {
+        if let illustration = style.illustration { return illustration.theme.canvas }
         switch style {
         case .gt, .dial, .tag: return .black
         case .plate: return Color(rgb: 0x263C45)
@@ -17,25 +18,18 @@ struct CardFace: View {
     var photo: CGImage? = nil
     var date: Date = .now
     var drawBackground = true
-    var transparent = false
+    var appearance: CardAppearance = .color
     var live = true
 
     var body: some View {
         GeometryReader { geometry in
             let size = min(geometry.size.width, geometry.size.height)
             ZStack {
-                if drawBackground { design.background }
-                switch design.style {
-                case .gt, .dial, .tag:
-                    if live && design.style == .gt {
-                        TimelineView(.everyMinute) { context in
-                            Cluster(card: design,date: context.date,size: size)
-                        }
-                    } else { Cluster(card: design,date: date,size: size) }
-                case .coast, .summit, .photo: scenic(size)
-                case .plate: plate(size)
-                case .calendar, .countdown: dateCard(size)
-                case .message: message(size)
+                if drawBackground && !appearance.removesBackground { design.background }
+                if live && design.purpose == .clock {
+                    TimelineView(.everyMinute) { context in face(size, date: context.date) }
+                } else {
+                    face(size, date: date)
                 }
             }
             .frame(width: geometry.size.width, height: geometry.size.height)
@@ -46,10 +40,34 @@ struct CardFace: View {
         .accessibilityLabel(accessibilityTitle)
     }
 
+    @ViewBuilder
+    private func face(_ size: CGFloat, date: Date) -> some View {
+        switch design.style {
+        case .pulse, .orbit, .berry, .cloud, .desert, .diner:
+            if let illustration = design.style.illustration {
+                IllustratedFace(illustration: illustration, design: design, date: date, size: size, appearance: appearance)
+            }
+        case .gt, .dial, .tag:
+            Cluster(card: design, date: date, size: size, appearance: appearance)
+        case .coast, .summit, .photo:
+            if appearance.isMonochrome {
+                adaptedScenic(size)
+            } else {
+                scenic(size)
+            }
+        case .plate:
+            plate(size)
+        case .calendar, .countdown:
+            dateCard(size)
+        case .message:
+            message(size)
+        }
+    }
+
     private var accessibilityTitle: String {
-        if design.style == .gt { return design.title + date.formatted(date: .abbreviated,time: .shortened) }
-        if design.style == .dial || design.style == .calendar { return "\(Day(date).short) \(weekday) \(design.title)" }
-        if design.style == .countdown {
+        if design.purpose == .clock { return design.title + " " + date.formatted(date: .abbreviated,time: .shortened) }
+        if design.purpose == .calendar { return "\(Day(date).short) \(weekday) \(design.title)" }
+        if design.purpose == .countdown {
             let n = design.day.days(from: date)
             return "\(design.title) \(n == 0 ? "今天" : (n > 0 ? "还有" : "已过") + "\(abs(n)) 天")"
         }
@@ -59,8 +77,8 @@ struct CardFace: View {
     private var weekday: String {
         ["周日","周一","周二","周三","周四","周五","周六"][Calendar.road.component(.weekday, from: date) - 1]
     }
-    private var textColor: Color { transparent ? .white : design.ink.foreground }
-    private var glyphColor: Color { transparent ? design.ink.accent : textColor }
+    private var textColor: Color { appearance.removesBackground ? .white : design.ink.foreground }
+    private var glyphColor: Color { appearance.removesBackground ? appearance.accent(design.ink.accent) : textColor }
 
     private func scenic(_ s: CGFloat) -> some View {
         ZStack(alignment: .bottomLeading) {
@@ -89,11 +107,37 @@ struct CardFace: View {
         }
     }
 
+    private func adaptedScenic(_ s: CGFloat) -> some View {
+        VStack(spacing: s * 0.045) {
+            Artwork(name: design.style.artwork ?? "coast", photo: photo, appearance: appearance)
+                .clipShape(RoundedRectangle(cornerRadius: s * 0.085))
+            if design.showText {
+                HStack(spacing: s * 0.045) {
+                    VStack(alignment: .leading, spacing: s * 0.018) {
+                        Text(design.title).font(.system(size: s * 0.11, weight: .bold))
+                        if !design.detail.isEmpty {
+                            Text(design.detail)
+                                .font(.system(size: s * 0.067, weight: .semibold, design: .monospaced))
+                                .foregroundStyle(.white.opacity(0.76))
+                        }
+                    }.lineLimit(1)
+                    Spacer(minLength: 0)
+                    Image(systemName: design.motif.rawValue)
+                        .font(.system(size: s * 0.105, weight: .semibold))
+                        .foregroundStyle(glyphColor)
+                        .cardAccent(appearance)
+                }
+            }
+        }
+        .padding(s * 0.09)
+    }
+
     private func plate(_ s: CGFloat) -> some View {
         VStack(spacing: s * 0.055) {
             Image(systemName: design.motif.rawValue)
                 .font(.system(size: s * 0.19, weight: .bold))
-                .foregroundStyle(design.ink == .ink ? Color.paper : design.ink.color)
+                .foregroundStyle(appearance.isMonochrome ? glyphColor : design.ink.color)
+                .cardAccent(appearance)
             VStack(spacing: s * 0.022) {
                 HStack(spacing: s * 0.04) {
                     Circle().frame(width: s * 0.032)
@@ -101,16 +145,16 @@ struct CardFace: View {
                         .font(.system(size: s * 0.068, weight: .black, design: .rounded))
                     Circle().frame(width: s * 0.032)
                 }
-                .foregroundStyle(design.ink == .ink ? Color.ember : Color(rgb: 0x972B1E))
+                .foregroundStyle(appearance.isMonochrome ? glyphColor : (design.ink == .ink ? Color.ember : Color(rgb: 0x972B1E)))
                 Text(design.title)
                     .font(.system(size: s * 0.199, weight: .heavy, design: .monospaced))
                     .fontWidth(.condensed)
             }
-            .lineLimit(1).foregroundStyle(design.ink.foreground)
+            .lineLimit(1).foregroundStyle(appearance.isMonochrome ? Color.white : design.ink.foreground)
             .padding(.horizontal, s * 0.044)
             .frame(width: s * 0.855, height: s * 0.413)
-            .background(design.ink.color, in: RoundedRectangle(cornerRadius: s * 0.06))
-            .overlay(RoundedRectangle(cornerRadius: s * 0.041).strokeBorder(design.ink.foreground, lineWidth: s * 0.012).padding(s * 0.022))
+            .background(appearance.isMonochrome ? Color.clear : design.ink.color, in: RoundedRectangle(cornerRadius: s * 0.06))
+            .overlay(RoundedRectangle(cornerRadius: s * 0.041).strokeBorder(appearance.isMonochrome ? Color.white.opacity(0.50) : design.ink.foreground, lineWidth: s * 0.012).padding(s * 0.022))
         }
     }
 
@@ -124,6 +168,7 @@ struct CardFace: View {
                     .font(.system(size: s * 0.1, weight: .bold))
                 Spacer(minLength: 0)
                 Image(systemName: design.motif.rawValue).foregroundStyle(glyphColor)
+                    .cardAccent(appearance)
                     .font(.system(size: s * 0.13, weight: .semibold))
             }
             Spacer(minLength: 0)
@@ -148,7 +193,8 @@ struct CardFace: View {
         VStack(alignment: .leading, spacing: s * 0.04) {
             Image(systemName: design.motif.rawValue)
                 .font(.system(size: s * 0.18, weight: .bold))
-                .foregroundStyle(design.ink == .ink ? Color.ember : glyphColor)
+                .foregroundStyle(appearance.isMonochrome ? glyphColor : (design.ink == .ink ? Color.ember : glyphColor))
+                .cardAccent(appearance)
             Spacer(minLength: 0)
             Text(design.title).font(.system(size: s * 0.15, weight: .heavy)).lineLimit(3)
             if !design.detail.isEmpty {

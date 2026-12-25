@@ -2,10 +2,13 @@ import Foundation
 
 enum CardStyle: String, Codable, CaseIterable, Identifiable {
     case gt, dial, tag, coast, plate, photo, countdown, summit, calendar, message
+    case pulse, orbit, berry, cloud, desert, diner
     var id: String { rawValue }
 
     var label: String {
         switch self {
+        case .pulse, .orbit, .berry, .cloud, .desert, .diner:
+            return illustration?.title ?? "插画"
         case .tag: return "数字铭牌"
         case .gt: return "超跑时钟"
         case .dial: return "仪表日历"
@@ -20,7 +23,6 @@ enum CardStyle: String, Codable, CaseIterable, Identifiable {
     }
 
     var isScenic: Bool { self == .coast || self == .summit || self == .photo }
-    var usesDate: Bool { self == .dial || self == .countdown || self == .calendar }
     var artwork: String? {
         switch self {
         case .coast: return "coast"
@@ -32,7 +34,7 @@ enum CardStyle: String, Codable, CaseIterable, Identifiable {
 }
 
 enum Ink: String, Codable, CaseIterable, Identifiable {
-    case orange, mint, sky, lilac, butter, ink
+    case orange, mint, sky, lilac, butter, ink, rose
     var id: String { rawValue }
     var name: String {
         switch self {
@@ -42,6 +44,7 @@ enum Ink: String, Codable, CaseIterable, Identifiable {
         case .lilac: return "丁香"
         case .butter: return "奶油"
         case .ink: return "夜蓝"
+        case .rose: return "莓粉"
         }
     }
 }
@@ -108,11 +111,22 @@ struct Design: Codable, Identifiable, Equatable {
     var day = Day(Calendar.road.date(byAdding: .day, value: 18, to: .now) ?? .now)
     var photo: UUID?
     var showText = true
+    var illustratedLayout: CardPurpose?
+
+    var purpose: CardPurpose {
+        if style.illustration != nil,
+           let illustratedLayout, CardPurpose.illustratedLayouts.contains(illustratedLayout) {
+            return illustratedLayout
+        }
+        return style.purpose
+    }
     var titleLimit: Int { (style == .plate || style == .tag) ? 9 : (style == .message ? 18 : 12) }
     var name: String { showText && !title.isEmpty ? title : style.label }
 
     static func sample(_ style: CardStyle) -> Design {
         switch style {
+        case .pulse, .orbit, .berry, .cloud, .desert, .diner:
+            return style.illustration?.sample ?? .sample(.gt)
         case .tag: return Design(style: style,title: "RM·001",detail: "NIGHT DRIVE",ink: .butter,motif: .wheel)
         case .gt: return Design(style: style,title: "GT  /  01",detail: "SPORT",ink: .butter,motif: .wheel)
         case .dial: return Design(style: style,title: "一路顺风",detail: "",ink: .sky,motif: .car)

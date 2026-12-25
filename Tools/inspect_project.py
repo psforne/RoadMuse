@@ -11,7 +11,7 @@ def files(target, phase):
     selected = [objects[p] for p in target["buildPhases"] if objects[p]["isa"] == phase]
     return {objects[objects[file]["fileRef"]]["path"] for item in selected for file in item["files"]}
 
-art = {"coast.png","pup.png","summit.png"}
+art = {"coast.png","pup.png","summit.png","pulse.png","orbit.png","berry.png","cloud.png","desert.png","diner.png"}
 for name,tgt in targets.items():
     if name == "RoadMuseUITests":
         assert files(tgt, "PBXSourcesBuildPhase")=={"RoadMuseUITests.swift"}

@@ -110,6 +110,27 @@ struct Smoke {
         expect(CardProvider.entry(disk: disk, pinnedID: nil).design == expected, "follow current work")
         expect(CardProvider.entry(disk: disk, pinnedID: UUID().uuidString).design == expected, "deleted pin fallback")
         expect(CardProvider.entry(disk: nil, pinnedID: nil).error, "missing group surfaced")
+        for theme in Theme.allCases {
+            expect(Illustration.all.filter { $0.theme == theme }.count == 2, "two illustrations per theme")
+        }
+        for artwork in Illustration.all {
+            let image = Art.image(artwork.asset)
+            expect(image?.alphaInfo == .premultipliedLast || image?.alphaInfo == .premultipliedFirst ||
+                   image?.alphaInfo == .last || image?.alphaInfo == .first, "transparent artwork \(artwork.asset)")
+        }
+        let oldCard = Design.sample(.plate)
+        let previousData = try JSONEncoder().encode(oldCard)
+        expect(try JSONDecoder().decode(Design.self, from: previousData) == oldCard, "card without an illustrated layout")
+        var newCard = Design.sample(.berry)
+        newCard.illustratedLayout = .clock
+        try studio.save(newCard, newPhoto: nil)
+        let updated = CardProvider.entry(disk: disk, pinnedID: newCard.id.uuidString, now: march)
+        expect(updated.design == newCard, "illustrated layout persists through shared container")
+        let minuteEntries = CardProvider.schedule(updated, calendar: calendar).entries
+        expect(minuteEntries.count == 61 && minuteEntries[1].date == march.addingTimeInterval(60), "new clock timeline")
+        newCard.illustratedLayout = .countdown
+        let dailyEntries = CardProvider.schedule(CardEntry(date: march, design: newCard, photo: nil), calendar: calendar).entries
+        expect(dailyEntries.count == 8, "new countdown timeline")
         let flat = CardEntry(date: march, design: .sample(.plate), photo: nil)
         expect(CardProvider.schedule(flat).entries.count == 1, "static widget")
         calendar.timeZone = TimeZone(identifier: "America/Los_Angeles")!

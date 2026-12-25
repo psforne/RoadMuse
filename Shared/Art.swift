@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import ImageIO
 import UniformTypeIdentifiers
 
@@ -23,6 +24,7 @@ extension Ink {
         case .lilac: return Color(rgb: 0xCDBDF8)
         case .butter: return .paper
         case .ink: return Color(rgb: 0x193247)
+        case .rose: return Color(rgb: 0xFFB7D2)
         }
     }
     var foreground: Color { self == .ink ? .paper : Color(rgb: 0x122434) }
@@ -30,7 +32,49 @@ extension Ink {
 }
 
 enum Art {
-    private static let cache = NSCache<NSString, CGImage>()
+    private static let cache: NSCache<NSString, CGImage> = {
+        let cache = NSCache<NSString, CGImage>()
+        cache.totalCostLimit = 16 * 1024 * 1024
+        return cache
+    }()
+
+    private static let monochromeCache: NSCache<CGImage, CGImage> = {
+        let cache = NSCache<CGImage, CGImage>()
+        cache.totalCostLimit = 8 * 1024 * 1024
+        return cache
+    }()
+
+    /// Preserve the original alpha and encode the artwork's luminance as opacity.
+    /// WidgetKit can then tint the same image mask used by the editor.
+    static func monochrome(_ image: CGImage) -> CGImage? {
+        if let mask = monochromeCache.object(forKey: image) { return mask }
+        guard let context = CGContext(data: nil, width: image.width, height: image.height,
+                                      bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpace(name: CGColorSpace.sRGB) ?? CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue |
+                                          CGBitmapInfo.byteOrder32Big.rawValue),
+              let data = context.data else { return nil }
+        context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
+        let pixels = data.assumingMemoryBound(to: UInt8.self)
+        for row in 0..<image.height {
+            for column in 0..<image.width {
+                let index = row * context.bytesPerRow + column * 4
+                let red = Int(pixels[index])
+                let green = Int(pixels[index + 1])
+                let blue = Int(pixels[index + 2])
+                let alpha = Int(pixels[index + 3])
+                let luminance = (54 * red + 183 * green + 19 * blue) / 256
+                let opacity = UInt8((88 * luminance + 12 * alpha) / 100)
+                pixels[index] = opacity
+                pixels[index + 1] = opacity
+                pixels[index + 2] = opacity
+                pixels[index + 3] = opacity
+            }
+        }
+        guard let mask = context.makeImage() else { return nil }
+        monochromeCache.setObject(mask, forKey: image, cost: mask.bytesPerRow * mask.height)
+        return mask
+    }
 
     static func thumbnail(_ source: CGImageSource, pixels: Int) -> CGImage? {
         let options: [CFString: Any] = [
@@ -48,7 +92,7 @@ enum Art {
         guard let url = Bundle.main.url(forResource: name, withExtension: "png"),
               let source = CGImageSourceCreateWithURL(url as CFURL, nil),
               let image = thumbnail(source, pixels: pixels) else { return nil }
-        cache.setObject(image, forKey: key)
+        cache.setObject(image, forKey: key, cost: image.bytesPerRow * image.height)
         return image
     }
 
@@ -86,16 +130,35 @@ struct Artwork: View {
     let name: String
     var photo: CGImage? = nil
     var pixels = 600
+    var fit = false
+    var appearance: CardAppearance = .color
+
     var body: some View {
         GeometryReader { proxy in
             if let cg = photo ?? Art.image(name, pixels: pixels) {
-                Image(decorative: cg, scale: 1)
-                    .resizable().scaledToFill()
-                    .frame(width: proxy.size.width, height: proxy.size.height)
-                    .clipped()
+                if appearance.isMonochrome, let mask = Art.monochrome(cg) {
+                    let source = Image(decorative: mask, scale: 1).resizable()
+                    if appearance == .systemMonochrome, #available(iOS 18, macOS 15, *) {
+                        sized(source.widgetAccentedRenderingMode(.accented), to: proxy.size)
+                    } else {
+                        sized(source, to: proxy.size).colorMultiply(appearance.accent(.white))
+                    }
+                } else if appearance.isMonochrome {
+                    Image(systemName: "photo").foregroundStyle(appearance.accent(.white))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                } else {
+                    sized(Image(decorative: cg, scale: 1).resizable(), to: proxy.size)
+                }
             } else {
-                Color.surface.overlay(Image(systemName: "photo").foregroundStyle(Color.mist))
+                Image(systemName: "photo").foregroundStyle(Color.mist)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
-        }
+        }.accessibilityHidden(true)
+    }
+
+    private func sized<V: View>(_ image: V, to size: CGSize) -> some View {
+        image.aspectRatio(contentMode: fit ? .fit : .fill)
+            .frame(width: size.width, height: size.height)
+            .clipped()
     }
 }

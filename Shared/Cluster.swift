@@ -4,7 +4,11 @@ struct Cluster: View {
     let card: Design
     let date: Date
     let size: CGFloat
-    var tint: Color {
+    var appearance: CardAppearance = .color
+
+    var tint: Color { appearance.accent(fullColorTint) }
+
+    private var fullColorTint: Color {
         switch card.ink {
         case .butter: return .ember
         case .sky: return Color(rgb: 0x41D9FF)
@@ -20,15 +24,14 @@ struct Cluster: View {
         let clock = String(format: "%02d:%02d",h,m)
         let day = String(format: "%02d / %02d", d.month,d.day)
         ZStack {
-            Color.black
             if card.style == .gt {
-                Artwork(name: "gt",pixels: 800).frame(width:s,height:s*0.49).offset(y:s*0.045)
+                Artwork(name: "gt", pixels: 800, appearance: appearance).frame(width:s,height:s*0.49).offset(y:s*0.045)
                 VStack(spacing: 0) {
                     HStack {
                         Text(clock).font(.system(size:s*0.22,weight:.bold,design:.rounded)).monospacedDigit()
                         Spacer(minLength: 2)
                         VStack(alignment:.trailing,spacing:2) {
-                            Image(systemName:card.motif.rawValue).foregroundStyle(tint)
+                            Image(systemName:card.motif.rawValue).foregroundStyle(tint).cardAccent(appearance)
                             Text(day).font(.system(size:s*0.074,weight:.bold,design:.monospaced))
                         }.font(.system(size:s*0.1))
                     }
@@ -41,7 +44,9 @@ struct Cluster: View {
                     }
                 }.padding(s*0.085)
             } else if card.style == .tag {
-                LinearGradient(colors: [Color(rgb:0x282D36),.black],startPoint:.topLeading,endPoint:.bottomTrailing)
+                if !appearance.removesBackground {
+                    LinearGradient(colors: [Color(rgb:0x282D36),.black],startPoint:.topLeading,endPoint:.bottomTrailing)
+                }
                 VStack(spacing:s*0.07) {
                     HStack {
                         Image(systemName:card.motif.rawValue)
@@ -50,7 +55,7 @@ struct Cluster: View {
                     }.font(.system(size:s*0.08,weight:.heavy,design:.monospaced)).foregroundStyle(tint)
                     Text(card.title).font(.system(size:s*0.21,weight:.heavy,design:.monospaced)).fontWidth(.condensed)
                         .frame(width:s*0.78,height:s*0.34)
-                        .background(.black.opacity(0.55),in:RoundedRectangle(cornerRadius:s*0.055))
+                        .background(Color.black.opacity(appearance.removesBackground ? 0 : 0.55),in:RoundedRectangle(cornerRadius:s*0.055))
                         .overlay(RoundedRectangle(cornerRadius:s*0.055).stroke(tint,lineWidth:s*0.011))
                     HStack(spacing:s*0.017) {
                         ForEach(0..<26,id: \.self) { i in
@@ -60,9 +65,12 @@ struct Cluster: View {
                 }.padding(s*0.11)
             } else {
                 let progress = Double(d.day)/Double(c.range(of:.day,in:.month,for:date)?.count ?? 31)
-                RadialGradient(colors:[tint.opacity(0.18),.black],center:.center,startRadius:0,endRadius:s*0.59)
+                if !appearance.removesBackground {
+                    RadialGradient(colors:[tint.opacity(0.18),.black],center:.center,startRadius:0,endRadius:s*0.59)
+                }
                 ForEach(0..<51,id: \.self) { index in
                     Capsule().fill(Double(index)/50 <= progress ? tint : Color.white.opacity(0.24))
+                        .cardAccent(appearance)
                         .frame(width:s*0.012,height:s*(index%5 == 0 ? 0.081 : 0.044))
                         .offset(y:-s*0.394).rotationEffect(.degrees(Double(index)*5.4-135))
                 }
