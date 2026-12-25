@@ -1,0 +1,3 @@
+// Copy this file to Local.xcconfig and replace these examples before a device build.
+ROAD_BUNDLE_ID = com.yourstudio.roadmuse
+DEVELOPMENT_TEAM = YOURTEAMID

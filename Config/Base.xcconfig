@@ -1,0 +1,4 @@
+// Put personal signing overrides in Config/Local.xcconfig.
+ROAD_BUNDLE_ID = com.example.roadmuse
+#include? "Local.xcconfig"
+ROAD_GROUP = group.$(ROAD_BUNDLE_ID)

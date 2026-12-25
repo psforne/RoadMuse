@@ -1,0 +1,793 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		03738DA3A40DA9A2D69E9F59 /* CardFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = D646E03FF77442DA294F6DD2 /* CardFace.swift */; };
+		047A5D49E31BE4B7BE109DA7 /* SoundIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9C8F4D79590FCCF94BFA0A5 /* SoundIntent.swift */; };
+		05DE7D791B42BAE058C2FBA3 /* gt.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F5ADC9F3205706492590B6A /* gt.png */; };
+		12421495A20055AE8CFB3940 /* Cluster.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9124BC70040D6A5BDB85FCF /* Cluster.swift */; };
+		1EB3FD5B54E116086F518533 /* RoadMuseUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A83A24F0A6DF051688388B92 /* RoadMuseUITests.swift */; };
+		1F722EFA683D10A271B0AD00 /* coast.png in Resources */ = {isa = PBXBuildFile; fileRef = 8752164492822EC8DB85B948 /* coast.png */; };
+		21F6897680535F8CAC302C6F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 6932F45FB5AF482395E40E9A /* PrivacyInfo.xcprivacy */; };
+		347813A7820B2AF05692C473 /* pup.png in Resources */ = {isa = PBXBuildFile; fileRef = 322C255CB1BB2EDA2E01B365 /* pup.png */; };
+		37781BC95E022C6D0061F3A2 /* RoadMuseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E455E9737C39EAD50F5537D6 /* RoadMuseApp.swift */; };
+		3A8F61FBF7E5DD85ECF0B6C9 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B96B2CD687C848185067ED0 /* Model.swift */; };
+		3F029425D08BDC66E290F1A2 /* pup.png in Resources */ = {isa = PBXBuildFile; fileRef = 322C255CB1BB2EDA2E01B365 /* pup.png */; };
+		42B7E090A26B31424286F8BE /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562FA70231E866F6C07A26E2 /* EditorView.swift */; };
+		6055FAD46709CC55412C3098 /* CollectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FA8B2B40F293D8BDF4F29E3 /* CollectionView.swift */; };
+		6AB732BF46A814FF7FAD2AA8 /* CardFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = D646E03FF77442DA294F6DD2 /* CardFace.swift */; };
+		6E026DE80C2E381DBD1A0190 /* aero.wav in Resources */ = {isa = PBXBuildFile; fileRef = 1AC236BC9103C9AF9F973E38 /* aero.wav */; };
+		6ED309F9803AE2D0DA741429 /* ignition.wav in Resources */ = {isa = PBXBuildFile; fileRef = A2C0657C0092C0EC8AED4826 /* ignition.wav */; };
+		753B1EC946C31297521733AA /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1C89C15763B3CB9CFD78D28 /* Foundation.framework */; };
+		855F3A03BFED4E452F48049A /* coast.png in Resources */ = {isa = PBXBuildFile; fileRef = 8752164492822EC8DB85B948 /* coast.png */; };
+		89AC5DC11A7415325CF80337 /* Art.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510D9993A259F19D7DB8736F /* Art.swift */; };
+		971E7769CD214D15D5C32872 /* summit.png in Resources */ = {isa = PBXBuildFile; fileRef = 98C0B5B8DE780BD7CBB4A2D9 /* summit.png */; };
+		9A0E6836660840D7C72D6679 /* icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 14BA34C04C41C74FAED8EC46 /* icon.png */; };
+		A6C62A8934E5FA3C18AD5D2B /* Studio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36B6616911744D98CF4AA168 /* Studio.swift */; };
+		A73B1CE93A67A95A82B3EC0B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C43E45438EC75E045499A356 /* Foundation.framework */; };
+		A9E1FE5D343DA35C32DA6E07 /* gt.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F5ADC9F3205706492590B6A /* gt.png */; };
+		B38103C7C44B0975B6E72920 /* RoadMuseWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56CB1FEB5026271702CB22BB /* RoadMuseWidget.swift */; };
+		B6F7925A0313A9F464306479 /* Disk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DD38657401568533222C633 /* Disk.swift */; };
+		B9AECD5381551ABF5DAABF2F /* Art.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510D9993A259F19D7DB8736F /* Art.swift */; };
+		BBD161042F32C10FBF2EDD1D /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B96B2CD687C848185067ED0 /* Model.swift */; };
+		C19D649BB46C716FB22DFC3E /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 172FFCF2B2D0874BB04A7D0A /* RootView.swift */; };
+		C8962597452722309C8E99DE /* Disk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DD38657401568533222C633 /* Disk.swift */; };
+		CA55FBC2F8E45136AB8DCEDF /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1C89C15763B3CB9CFD78D28 /* Foundation.framework */; };
+		D923CA05057807EF77F9ED3A /* RoadMuseWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = D35771693B05700A8EA6362F /* RoadMuseWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E18EE0F610FE9CD708E7D59D /* SoundsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E17950FF0879A6C767C6764B /* SoundsView.swift */; };
+		E72CB226CFC80251D3452FF2 /* latch.wav in Resources */ = {isa = PBXBuildFile; fileRef = A4FECD4B5737561E9EFE41F6 /* latch.wav */; };
+		F140F5534DBA75D315D75A10 /* Cluster.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9124BC70040D6A5BDB85FCF /* Cluster.swift */; };
+		F5E418F3CA5FA86B9147B5AC /* summit.png in Resources */ = {isa = PBXBuildFile; fileRef = 98C0B5B8DE780BD7CBB4A2D9 /* summit.png */; };
+		FC2ED554C9E4BCEC7F588B34 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 295EE0E3A99F85BC20566157 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		21B4F98E8F69BC9D6F60A65C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0E8D4E95EFA12146E2F1FB34 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 63E01F0E560E7809587B2D4B;
+			remoteInfo = RoadMuse;
+		};
+		E2FD9E81F8F2AE300B622BDA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0E8D4E95EFA12146E2F1FB34 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C45518E6497614AB7EB32C45;
+			remoteInfo = RoadMuseWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2C2CF27589269E0DAA7739B6 /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				D923CA05057807EF77F9ED3A /* RoadMuseWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0B96B2CD687C848185067ED0 /* Model.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		14BA34C04C41C74FAED8EC46 /* icon.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = icon.png; sourceTree = "<group>"; };
+		15A1D695B9BA5503480FFDEB /* Base.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		172FFCF2B2D0874BB04A7D0A /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		1799C12EDD1B324A738A9CC3 /* App.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = App.plist; sourceTree = "<group>"; };
+		1AC236BC9103C9AF9F973E38 /* aero.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = aero.wav; sourceTree = "<group>"; };
+		1B7B64719D1E2462D3A12492 /* RoadMuseUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RoadMuseUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		295EE0E3A99F85BC20566157 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		322C255CB1BB2EDA2E01B365 /* pup.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = pup.png; sourceTree = "<group>"; };
+		36B6616911744D98CF4AA168 /* Studio.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Studio.swift; sourceTree = "<group>"; };
+		39942B28EF25A9974B759ED4 /* Widget.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Widget.plist; sourceTree = "<group>"; };
+		4DD38657401568533222C633 /* Disk.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Disk.swift; sourceTree = "<group>"; };
+		510D9993A259F19D7DB8736F /* Art.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Art.swift; sourceTree = "<group>"; };
+		562FA70231E866F6C07A26E2 /* EditorView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		56CB1FEB5026271702CB22BB /* RoadMuseWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RoadMuseWidget.swift; sourceTree = "<group>"; };
+		6932F45FB5AF482395E40E9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		6F5ADC9F3205706492590B6A /* gt.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = gt.png; sourceTree = "<group>"; };
+		833F12D60FB4772AEB9C7252 /* RoadMuse.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = RoadMuse.entitlements; sourceTree = "<group>"; };
+		8752164492822EC8DB85B948 /* coast.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = coast.png; sourceTree = "<group>"; };
+		8FA8B2B40F293D8BDF4F29E3 /* CollectionView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CollectionView.swift; sourceTree = "<group>"; };
+		98C0B5B8DE780BD7CBB4A2D9 /* summit.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; path = summit.png; sourceTree = "<group>"; };
+		A1C89C15763B3CB9CFD78D28 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		A2C0657C0092C0EC8AED4826 /* ignition.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = ignition.wav; sourceTree = "<group>"; };
+		A4FECD4B5737561E9EFE41F6 /* latch.wav */ = {isa = PBXFileReference; includeInIndex = 1; path = latch.wav; sourceTree = "<group>"; };
+		A83A24F0A6DF051688388B92 /* RoadMuseUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RoadMuseUITests.swift; sourceTree = "<group>"; };
+		C43E45438EC75E045499A356 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		D299E2BF7D10B35A6277DE06 /* RoadMuse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RoadMuse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D35771693B05700A8EA6362F /* RoadMuseWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = RoadMuseWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D646E03FF77442DA294F6DD2 /* CardFace.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CardFace.swift; sourceTree = "<group>"; };
+		E17950FF0879A6C767C6764B /* SoundsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundsView.swift; sourceTree = "<group>"; };
+		E455E9737C39EAD50F5537D6 /* RoadMuseApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RoadMuseApp.swift; sourceTree = "<group>"; };
+		E9124BC70040D6A5BDB85FCF /* Cluster.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = Cluster.swift; sourceTree = "<group>"; };
+		E9C8F4D79590FCCF94BFA0A5 /* SoundIntent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SoundIntent.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		09FE86CFB094D0227DDFB1B6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A73B1CE93A67A95A82B3EC0B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C4895D4593388F85031755ED /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				753B1EC946C31297521733AA /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F015A064A248E4274930616A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CA55FBC2F8E45136AB8DCEDF /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		060EABC13ABF2BAEEB6DF1B1 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				15A1D695B9BA5503480FFDEB /* Base.xcconfig */,
+				1799C12EDD1B324A738A9CC3 /* App.plist */,
+				39942B28EF25A9974B759ED4 /* Widget.plist */,
+				833F12D60FB4772AEB9C7252 /* RoadMuse.entitlements */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		071F55FBC69267A651121DC9 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				510D9993A259F19D7DB8736F /* Art.swift */,
+				D646E03FF77442DA294F6DD2 /* CardFace.swift */,
+				E9124BC70040D6A5BDB85FCF /* Cluster.swift */,
+				4DD38657401568533222C633 /* Disk.swift */,
+				0B96B2CD687C848185067ED0 /* Model.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		146D52BF7B4C2775704CF288 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				A83A24F0A6DF051688388B92 /* RoadMuseUITests.swift */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		7FD0A0B1D02692DD45CBF983 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				295EE0E3A99F85BC20566157 /* Assets.xcassets */,
+				6932F45FB5AF482395E40E9A /* PrivacyInfo.xcprivacy */,
+				E0A60FAEBB3FE54569739497 /* Artwork */,
+				EC6A69428B73D116496625DE /* Sounds */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		7FF054E961BAD8ACFD7040B2 = {
+			isa = PBXGroup;
+			children = (
+				FC0C3F55A1C55FEFEB743830 /* Products */,
+				8B9FBB9123EBEAE43AFB0D06 /* Frameworks */,
+				060EABC13ABF2BAEEB6DF1B1 /* Config */,
+				A7C84EC03742E2CCAF548729 /* App */,
+				071F55FBC69267A651121DC9 /* Shared */,
+				96B4525E6FE0C7082777844A /* Widget */,
+				7FD0A0B1D02692DD45CBF983 /* Resources */,
+				146D52BF7B4C2775704CF288 /* Tests */,
+			);
+			sourceTree = "<group>";
+		};
+		8B9FBB9123EBEAE43AFB0D06 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C9C977F48A2F18D70F7008C7 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		96B4525E6FE0C7082777844A /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				56CB1FEB5026271702CB22BB /* RoadMuseWidget.swift */,
+			);
+			name = Widget;
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		A7C84EC03742E2CCAF548729 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8FA8B2B40F293D8BDF4F29E3 /* CollectionView.swift */,
+				562FA70231E866F6C07A26E2 /* EditorView.swift */,
+				E455E9737C39EAD50F5537D6 /* RoadMuseApp.swift */,
+				172FFCF2B2D0874BB04A7D0A /* RootView.swift */,
+				E9C8F4D79590FCCF94BFA0A5 /* SoundIntent.swift */,
+				E17950FF0879A6C767C6764B /* SoundsView.swift */,
+				36B6616911744D98CF4AA168 /* Studio.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		C9C977F48A2F18D70F7008C7 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				A1C89C15763B3CB9CFD78D28 /* Foundation.framework */,
+				C43E45438EC75E045499A356 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		E0A60FAEBB3FE54569739497 /* Artwork */ = {
+			isa = PBXGroup;
+			children = (
+				8752164492822EC8DB85B948 /* coast.png */,
+				6F5ADC9F3205706492590B6A /* gt.png */,
+				14BA34C04C41C74FAED8EC46 /* icon.png */,
+				322C255CB1BB2EDA2E01B365 /* pup.png */,
+				98C0B5B8DE780BD7CBB4A2D9 /* summit.png */,
+			);
+			name = Artwork;
+			path = Artwork;
+			sourceTree = "<group>";
+		};
+		EC6A69428B73D116496625DE /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				1AC236BC9103C9AF9F973E38 /* aero.wav */,
+				A2C0657C0092C0EC8AED4826 /* ignition.wav */,
+				A4FECD4B5737561E9EFE41F6 /* latch.wav */,
+			);
+			name = Sounds;
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		FC0C3F55A1C55FEFEB743830 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D299E2BF7D10B35A6277DE06 /* RoadMuse.app */,
+				D35771693B05700A8EA6362F /* RoadMuseWidget.appex */,
+				1B7B64719D1E2462D3A12492 /* RoadMuseUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		63E01F0E560E7809587B2D4B /* RoadMuse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F0A560D958B5A919C8F10685 /* Build configuration list for PBXNativeTarget "RoadMuse" */;
+			buildPhases = (
+				6896A9B18BBB44B1BF4E3CE2 /* Sources */,
+				C4895D4593388F85031755ED /* Frameworks */,
+				EC4AC8730849B0FF527236DE /* Resources */,
+				2C2CF27589269E0DAA7739B6 /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A165D33A9A8F6949FBC01F80 /* PBXTargetDependency */,
+			);
+			name = RoadMuse;
+			productName = RoadMuse;
+			productReference = D299E2BF7D10B35A6277DE06 /* RoadMuse.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C45518E6497614AB7EB32C45 /* RoadMuseWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3ED87033C8D64B76C1FF522D /* Build configuration list for PBXNativeTarget "RoadMuseWidget" */;
+			buildPhases = (
+				310666F753720A41366A4945 /* Sources */,
+				F015A064A248E4274930616A /* Frameworks */,
+				D2021C78B4050453ACB7AAC8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RoadMuseWidget;
+			productName = RoadMuseWidget;
+			productReference = D35771693B05700A8EA6362F /* RoadMuseWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		CA7552895AA92FCA3D6B106C /* RoadMuseUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1FA13D415C3E59374E10D98 /* Build configuration list for PBXNativeTarget "RoadMuseUITests" */;
+			buildPhases = (
+				F3E417050414A963042D78B6 /* Sources */,
+				09FE86CFB094D0227DDFB1B6 /* Frameworks */,
+				C9EF928F529654E9AFB02E21 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C2B332867AFC5FD8E580B011 /* PBXTargetDependency */,
+			);
+			name = RoadMuseUITests;
+			productName = RoadMuseUITests;
+			productReference = 1B7B64719D1E2462D3A12492 /* RoadMuseUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0E8D4E95EFA12146E2F1FB34 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					63E01F0E560E7809587B2D4B = {
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+					C45518E6497614AB7EB32C45 = {
+						ProvisioningStyle = Automatic;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = B5DAE35B16FB47E73ABE0BAB /* Build configuration list for PBXProject "RoadMuse" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				en,
+				Base,
+			);
+			mainGroup = 7FF054E961BAD8ACFD7040B2;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FC0C3F55A1C55FEFEB743830 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				63E01F0E560E7809587B2D4B /* RoadMuse */,
+				C45518E6497614AB7EB32C45 /* RoadMuseWidget */,
+				CA7552895AA92FCA3D6B106C /* RoadMuseUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C9EF928F529654E9AFB02E21 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2021C78B4050453ACB7AAC8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				855F3A03BFED4E452F48049A /* coast.png in Resources */,
+				A9E1FE5D343DA35C32DA6E07 /* gt.png in Resources */,
+				347813A7820B2AF05692C473 /* pup.png in Resources */,
+				F5E418F3CA5FA86B9147B5AC /* summit.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EC4AC8730849B0FF527236DE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC2ED554C9E4BCEC7F588B34 /* Assets.xcassets in Resources */,
+				21F6897680535F8CAC302C6F /* PrivacyInfo.xcprivacy in Resources */,
+				1F722EFA683D10A271B0AD00 /* coast.png in Resources */,
+				05DE7D791B42BAE058C2FBA3 /* gt.png in Resources */,
+				9A0E6836660840D7C72D6679 /* icon.png in Resources */,
+				3F029425D08BDC66E290F1A2 /* pup.png in Resources */,
+				971E7769CD214D15D5C32872 /* summit.png in Resources */,
+				6E026DE80C2E381DBD1A0190 /* aero.wav in Resources */,
+				6ED309F9803AE2D0DA741429 /* ignition.wav in Resources */,
+				E72CB226CFC80251D3452FF2 /* latch.wav in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		310666F753720A41366A4945 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				89AC5DC11A7415325CF80337 /* Art.swift in Sources */,
+				6AB732BF46A814FF7FAD2AA8 /* CardFace.swift in Sources */,
+				F140F5534DBA75D315D75A10 /* Cluster.swift in Sources */,
+				C8962597452722309C8E99DE /* Disk.swift in Sources */,
+				BBD161042F32C10FBF2EDD1D /* Model.swift in Sources */,
+				B38103C7C44B0975B6E72920 /* RoadMuseWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6896A9B18BBB44B1BF4E3CE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6055FAD46709CC55412C3098 /* CollectionView.swift in Sources */,
+				42B7E090A26B31424286F8BE /* EditorView.swift in Sources */,
+				37781BC95E022C6D0061F3A2 /* RoadMuseApp.swift in Sources */,
+				C19D649BB46C716FB22DFC3E /* RootView.swift in Sources */,
+				047A5D49E31BE4B7BE109DA7 /* SoundIntent.swift in Sources */,
+				E18EE0F610FE9CD708E7D59D /* SoundsView.swift in Sources */,
+				A6C62A8934E5FA3C18AD5D2B /* Studio.swift in Sources */,
+				B9AECD5381551ABF5DAABF2F /* Art.swift in Sources */,
+				03738DA3A40DA9A2D69E9F59 /* CardFace.swift in Sources */,
+				12421495A20055AE8CFB3940 /* Cluster.swift in Sources */,
+				B6F7925A0313A9F464306479 /* Disk.swift in Sources */,
+				3A8F61FBF7E5DD85ECF0B6C9 /* Model.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F3E417050414A963042D78B6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1EB3FD5B54E116086F518533 /* RoadMuseUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A165D33A9A8F6949FBC01F80 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RoadMuseWidget;
+			target = C45518E6497614AB7EB32C45 /* RoadMuseWidget */;
+			targetProxy = E2FD9E81F8F2AE300B622BDA /* PBXContainerItemProxy */;
+		};
+		C2B332867AFC5FD8E580B011 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = RoadMuse;
+			target = 63E01F0E560E7809587B2D4B /* RoadMuse */;
+			targetProxy = 21B4F98E8F69BC9D6F60A65C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		04540D874E4DCDF5C036A175 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/RoadMuse.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Widget.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ROAD_BUNDLE_ID).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		3AF545BBA20AED9C5F254AFD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ROAD_BUNDLE_ID).uitests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = RoadMuse;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		412FDD91BCC88592A6F47202 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 15A1D695B9BA5503480FFDEB /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4DF7A942F7BF8A4B3881F63D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/RoadMuse.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Widget.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ROAD_BUNDLE_ID).widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		74F7BD70F4A0A87A49709569 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/RoadMuse.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/App.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ROAD_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		775800CE6F9C8C8FAEDAB468 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ROAD_BUNDLE_ID).uitests";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = RoadMuse;
+			};
+			name = Debug;
+		};
+		9424A2A7F93813D06DF63844 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/RoadMuse.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/App.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(ROAD_BUNDLE_ID)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		FC8DAE762728AF1DA4639FC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 15A1D695B9BA5503480FFDEB /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3ED87033C8D64B76C1FF522D /* Build configuration list for PBXNativeTarget "RoadMuseWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4DF7A942F7BF8A4B3881F63D /* Release */,
+				04540D874E4DCDF5C036A175 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B5DAE35B16FB47E73ABE0BAB /* Build configuration list for PBXProject "RoadMuse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				412FDD91BCC88592A6F47202 /* Debug */,
+				FC8DAE762728AF1DA4639FC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C1FA13D415C3E59374E10D98 /* Build configuration list for PBXNativeTarget "RoadMuseUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3AF545BBA20AED9C5F254AFD /* Release */,
+				775800CE6F9C8C8FAEDAB468 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F0A560D958B5A919C8F10685 /* Build configuration list for PBXNativeTarget "RoadMuse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				74F7BD70F4A0A87A49709569 /* Release */,
+				9424A2A7F93813D06DF63844 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0E8D4E95EFA12146E2F1FB34 /* Project object */;
+}
